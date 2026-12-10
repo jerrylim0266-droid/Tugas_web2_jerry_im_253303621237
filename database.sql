@@ -1,58 +1,40 @@
-CREATE DATABASE IF NOT EXISTS db_penggajian;
-USE db_penggajian;
+CREATE DATABASE IF NOT EXISTS db_minimarket;
+USE db_minimarket;
 
-CREATE TABLE IF NOT EXISTS karyawan (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nip VARCHAR(20) NOT NULL UNIQUE,
-    nama VARCHAR(100) NOT NULL,
-    jabatan VARCHAR(50) NOT NULL,
-    gaji_pokok DECIMAL(15,2) NOT NULL,
-    tunjangan DECIMAL(15,2) NOT NULL DEFAULT 0
-) ENGINE=InnoDB;
-
-CREATE TABLE IF NOT EXISTS penggajian (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    karyawan_id INT NOT NULL,
-    tanggal DATE NOT NULL,
-    gaji_pokok DECIMAL(15,2) NOT NULL,
-    tunjangan DECIMAL(15,2) NOT NULL,
-    potongan DECIMAL(15,2) NOT NULL,
-    gaji_bersih DECIMAL(15,2) NOT NULL,
-    FOREIGN KEY (karyawan_id) 
-        REFERENCES karyawan(id) 
-        ON DELETE RESTRICT
-) ENGINE=InnoDB;
-
-CREATE TABLE IF NOT EXISTS pembayaran_gaji (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    penggajian_id INT NOT NULL UNIQUE,
-    metode VARCHAR(20) NOT NULL,
-    status ENUM('menunggu', 'dibayar') NOT NULL DEFAULT 'menunggu',
-    referensi VARCHAR(100) DEFAULT NULL,
-    dibayar_pada DATETIME DEFAULT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (penggajian_id)
-        REFERENCES penggajian(id)
-        ON DELETE CASCADE
-) ENGINE=InnoDB;
-
-INSERT INTO karyawan (nip, nama, jabatan, gaji_pokok, tunjangan)
-SELECT 'KRY-001', 'Andi Saputra', 'Manager', 7000000, 1500000
-WHERE NOT EXISTS (
-    SELECT 1 FROM karyawan WHERE nip = 'KRY-001'
-        OR (nama = 'Andi Saputra' AND jabatan = 'Manager')
+CREATE TABLE barang (
+    id_barang INT AUTO_INCREMENT PRIMARY KEY,
+    kode_barang VARCHAR(20) NOT NULL UNIQUE,
+    nama_barang VARCHAR(100) NOT NULL,
+    harga INT NOT NULL,
+    stok INT NOT NULL
 );
 
-INSERT INTO karyawan (nip, nama, jabatan, gaji_pokok, tunjangan)
-SELECT 'KRY-002', 'Budi Santoso', 'Staff Administrasi', 4000000, 500000
-WHERE NOT EXISTS (
-    SELECT 1 FROM karyawan WHERE nip = 'KRY-002'
-        OR (nama = 'Budi Santoso' AND jabatan = 'Staff Administrasi')
+CREATE TABLE penjualan (
+    id_penjualan INT AUTO_INCREMENT PRIMARY KEY,
+    tanggal DATETIME DEFAULT CURRENT_TIMESTAMP,
+    total INT NOT NULL,
+    bayar INT NOT NULL,
+    kembalian INT NOT NULL
 );
 
-INSERT INTO karyawan (nip, nama, jabatan, gaji_pokok, tunjangan)
-SELECT 'KRY-003', 'Citra Dewi', 'Kasir', 3500000, 300000
-WHERE NOT EXISTS (
-    SELECT 1 FROM karyawan WHERE nip = 'KRY-003'
-        OR (nama = 'Citra Dewi' AND jabatan = 'Kasir')
+CREATE TABLE detail_penjualan (
+    id_detail INT AUTO_INCREMENT PRIMARY KEY,
+    id_penjualan INT NOT NULL,
+    id_barang INT NOT NULL,
+    jumlah INT NOT NULL,
+    harga INT NOT NULL,
+    subtotal INT NOT NULL,
+    FOREIGN KEY (id_penjualan)
+        REFERENCES penjualan(id_penjualan),
+    FOREIGN KEY (id_barang)
+        REFERENCES barang(id_barang)
 );
+
+INSERT INTO barang
+(kode_barang, nama_barang, harga, stok)
+VALUES
+('BRG001','Indomie Goreng',3500,100),
+('BRG002','Aqua 600 ml',4000,80),
+('BRG003','Roti Tawar',16000,50),
+('BRG004','Susu UHT',7500,60),
+('BRG005','Gula 1 kg',18000,40);

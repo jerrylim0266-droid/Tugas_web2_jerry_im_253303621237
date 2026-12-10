@@ -1,38 +1,20 @@
 <?php
 $host = "localhost";
 $user = "root";
-$pass = "";
-$db = "db_penggajian";
-$conn = new mysqli($host, $user, $pass, $db);
+$password = "";
+$database = "db_minimarket";
 
-if ($conn->connect_error) {
-    die("Koneksi database gagal");
-}
-
-$conn->set_charset("utf8mb4");
-
-function rupiah($angka) {
-    return "Rp " . number_format($angka, 0, ',', '.');
-}
-
-function e($text) {
-    return htmlspecialchars(
-        (string)$text,
-        ENT_QUOTES,
-        'UTF-8'
+try {
+    $koneksi = new PDO(
+        "mysql:host=$host;dbname=$database;charset=utf8mb4",
+        $user,
+        $password,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+        ]
     );
-}
-
-function daftarMetodePembayaran() {
-    return [
-        "QRIS" => "QRIS (dicatat manual)",
-        "BCA" => "BCA",
-        "BNI" => "BNI",
-        "Mandiri" => "Mandiri",
-        "BRI" => "BRI",
-        "GoPay" => "GoPay",
-        "OVO" => "OVO",
-        "DANA" => "DANA"
-    ];
+} catch (PDOException $e) {
+    die("Koneksi database gagal.");
 }
 ?>
