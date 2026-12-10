@@ -1,4 +1,7 @@
-# Sistem Informasi Penggajian Karyawan
+projek ke 1# kasir penjualan
+
+
+projek ke 2 # Sistem Informasi Penggajian Karyawan
 
 Aplikasi web sederhana untuk mengelola data karyawan, menghitung penggajian, dan mencatat status pembayaran gaji menggunakan PHP dan MySQL.
 
